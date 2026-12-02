@@ -9,8 +9,7 @@ import org.springframework.stereotype.Repository;
 public interface EmpleadoRepository extends JpaRepository<EmpleadoModel, Integer>{
     
     boolean existsByDocumento(String documento);
-    boolean existsByCelular(String celular);
-    
-    List<EmpleadoModel> findByDocumentoOrApellidosContaining(String documento, String apellido);
-    
+    boolean existsByCelular(String celular);    
+    List<EmpleadoModel> findByDocumentoOrApellidosContaining(String documento, String apellido);    
+    List<EmpleadoModel> findByActivoTrue();
 }

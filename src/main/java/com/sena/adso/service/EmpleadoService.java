@@ -3,10 +3,8 @@ package com.sena.adso.service;
 import com.sena.adso.model.EmpleadoModel;
 import com.sena.adso.repository.EmpleadoRepository;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,7 +14,7 @@ public class EmpleadoService {
     private EmpleadoRepository empleRepo;
 
     public Iterable<EmpleadoModel> listarEmpleados() {
-        return empleRepo.findAll();
+        return empleRepo.findByActivoTrue();
     }
 
     public EmpleadoModel RegistrarEmpleado(EmpleadoModel empleado) {
