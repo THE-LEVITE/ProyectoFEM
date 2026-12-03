@@ -21,12 +21,12 @@ public class AfiliacionModel {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private LocalDate fechaAfiliacion;
     private Boolean activa;
-    private Integer saldoAhorro; 
+    private Double saldoAhorro; 
 
     public AfiliacionModel() {
     }
 
-    public AfiliacionModel(Integer id, Integer idEmpleado, Double aporteMensual, LocalDate fechaAfiliacion, Boolean activa, Integer saldoAhorro) {
+    public AfiliacionModel(Integer id, Integer idEmpleado, Double aporteMensual, LocalDate fechaAfiliacion, Boolean activa, Double saldoAhorro) {
         this.id = id;
         this.idEmpleado = idEmpleado;
         this.aporteMensual = aporteMensual;
@@ -75,11 +75,11 @@ public class AfiliacionModel {
         this.activa = activa;   
     }
 
-    public Integer getSaldoAhorro() {
+    public Double getSaldoAhorro() {
         return saldoAhorro;
     }
 
-    public void setSaldoAhorro(Integer saldoAhorro) {
+    public void setSaldoAhorro(Double saldoAhorro) {
         this.saldoAhorro = saldoAhorro;
     }
 
