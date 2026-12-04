@@ -9,5 +9,7 @@ import org.springframework.stereotype.Repository;
 public interface AfiliacionRepository extends JpaRepository<AfiliacionModel, Integer> {
 
         List<AfiliacionModel> findByActivaTrue();
+        
+        AfiliacionModel findByEmpleadoId(Integer id);
 
 }

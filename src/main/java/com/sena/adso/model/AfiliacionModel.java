@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 
@@ -14,8 +16,11 @@ public class AfiliacionModel {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;      
-    private Integer idEmpleado;
+    private Integer id; 
+    
+    @OneToOne
+    @JoinColumn(name="idEmpleado")
+    private EmpleadoModel empleado;
     private Double aporteMensual;
     
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
@@ -26,9 +31,9 @@ public class AfiliacionModel {
     public AfiliacionModel() {
     }
 
-    public AfiliacionModel(Integer id, Integer idEmpleado, Double aporteMensual, LocalDate fechaAfiliacion, Boolean activa, Double saldoAhorro) {
+    public AfiliacionModel(Integer id, EmpleadoModel idEmpleado, Double aporteMensual, LocalDate fechaAfiliacion, Boolean activa, Double saldoAhorro) {
         this.id = id;
-        this.idEmpleado = idEmpleado;
+        this.empleado = empleado;
         this.aporteMensual = aporteMensual;
         this.fechaAfiliacion = fechaAfiliacion;
         this.activa = activa;
@@ -43,12 +48,12 @@ public class AfiliacionModel {
         this.id = id;
     }
 
-    public Integer getEmpleado() {
-        return idEmpleado;
+    public EmpleadoModel getEmpleado() {
+        return empleado;
     }
 
-    public void setEmpleado(Integer idEmpleado) {
-        this.idEmpleado = idEmpleado;
+    public void setEmpleado(EmpleadoModel empleado) {
+        this.empleado = empleado;
     }
 
     public Double getAporteMensual() {
@@ -85,7 +90,7 @@ public class AfiliacionModel {
 
     @Override
     public String toString() {
-        return "AfiliacionModel{" + "id=" + id + ", idEmpleado=" + idEmpleado + ", aporteMensual=" + aporteMensual + ", fechaAfiliacion=" + fechaAfiliacion + ", activa=" + activa + ", saldoAhorro=" + saldoAhorro + '}';
+        return "AfiliacionModel{" + "id=" + id + ", idEmpleado=" + empleado + ", aporteMensual=" + aporteMensual + ", fechaAfiliacion=" + fechaAfiliacion + ", activa=" + activa + ", saldoAhorro=" + saldoAhorro + '}';
     }
 
     

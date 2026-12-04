@@ -12,7 +12,6 @@ public class AfiliacionService {
 
     @Autowired
     private AfiliacionRepository AfiRepo;
-    private EmpleadoRepository empleRepo;
 
     public Iterable<AfiliacionModel> ListarAfiliaciones() {
         return AfiRepo.findByActivaTrue();
@@ -53,25 +52,4 @@ public class AfiliacionService {
 
     }
     
-    public AfiliacionModel actualizarSaldoAhorro(AfiliacionModel afiliacion, Integer id){
-        
-        AfiliacionModel afiliExis = AfiRepo.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("No existe una afilicacion con el ID: " + id));
-
-        if (!afiliExis.getActiva()) {
-            throw new IllegalArgumentException("Error el empleado ingresado ya esta inactivo");
-        }
-        
-        Integer idEmpleado = afiliExis.getEmpleado();
-        
-        EmpleadoModel empleado = empleRepo.findById(idEmpleado)
-                .orElseThrow(() -> new IllegalArgumentException("No existe una afilicacion con el ID: " + id));
-        
-        Double salarioFinal = empleado.getSalario() - afiliExis.getAporteMensual();
-        
-        afiliExis.setSaldoAhorro(salarioFinal);
-        
-        return AfiRepo.save(afiliExis);
-        
-    }
 }
